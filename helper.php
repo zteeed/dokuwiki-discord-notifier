@@ -110,7 +110,7 @@ class helper_plugin_discordnotifier extends DokuWiki_Plugin {
         $description = "{$user} {$event_name} [__{$page}__]({$link})";
         
         if ( $this -> _event != 'delete' ) {
-            if ( isset ( $INFO['meta']['last_change'] ) ) {
+            if (is_array($INFO['meta']) && is_array($INFO['meta']['last_change']) && isset ($INFO['meta']) && isset ($INFO['meta']['last_change']) && isset ($INFO['meta']['last_change']['date'])) {
                 $oldRev = $INFO['meta']['last_change']['date'];
                 $diffURL = $this -> _get_url ( $event, $oldRev );
                 $description .= " \([" . $this -> getLang ( 'compare' ) . "]({$diffURL})\)";
