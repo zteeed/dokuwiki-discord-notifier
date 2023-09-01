@@ -99,7 +99,12 @@ class helper_plugin_discordnotifier extends DokuWiki_Plugin {
         }
         
 	if ( $this -> getConf ( 'notify_show_name' ) === 'real name' ) {
-		$user = $INFO['userinfo']['name'];
+        if (isset($INFO['userinfo']) && is_array($INFO['userinfo']) && isset($INFO['userinfo']['name'])) {
+            $user = $INFO['userinfo']['name'];
+        }
+        else {
+            $user = "(unknown)";
+        }
 	} elseif ( $this -> getConf ( 'notify_show_name' ) === 'username' ) {
 		$user = $_SERVER['REMOTE_USER'];
 	} else {
