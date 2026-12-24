@@ -99,7 +99,8 @@ class helper_plugin_discordnotifier extends DokuWiki_Plugin {
         }
         
 	if ( $this -> getConf ( 'notify_show_name' ) === 'real name' ) {
-		$user = $INFO['userinfo']['name'];
+		global $USERINFO;
+        $user = $INFO['userinfo']['name'] ?? $USERINFO['name'] ?? $_SERVER['REMOTE_USER'] ?? '';
 	} elseif ( $this -> getConf ( 'notify_show_name' ) === 'username' ) {
 		$user = $_SERVER['REMOTE_USER'];
 	} else {
@@ -110,8 +111,8 @@ class helper_plugin_discordnotifier extends DokuWiki_Plugin {
         $description = "{$user} {$event_name} [__{$page}__]({$link})";
         
         if ( $this -> _event != 'delete' ) {
-            if ( isset ( $INFO['meta']['last_change'] ) ) {
-                $oldRev = $INFO['meta']['last_change']['date'];
+            $oldRev = $INFO['meta']['last_change']['date'] ?? $event->data['oldRevision'] ?? null;
+            if ( $oldRev ) {
                 $diffURL = $this -> _get_url ( $event, $oldRev );
                 $description .= " \([" . $this -> getLang ( 'compare' ) . "]({$diffURL})\)";
             }
